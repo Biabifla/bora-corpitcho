@@ -3,6 +3,13 @@
 Diário pessoal de bem-estar com identidade visual de academia e cultura pop dos anos 80.
 Projeto concebido por Bi, com apoio de IA. Versão de implementação inicial; ainda não homologada.
 
+## Novidades v0.1.8
+
+- Som retrô ligado por padrão para novos perfis; a preferência existente continua preservada.
+- Gráfico diário com faixas horárias explícitas, sem destaque indevido em todas as barras, e textos simplificados.
+- Seletor de intervalo de lembrete com opções visíveis para celular. Lembretes dependem do app aberto e podem atrasar em segundo plano.
+- Revisão visual no aparelho ainda necessária. Dados continuam no mesmo armazenamento local.
+
 ## Novidades v0.1.7
 
 - Validação compartilhada nos formulários de entrada, perfil, água, alimentação, treino e sono. Campos obrigatórios explicitamente assinalados; mensagens próximas ao campo, contorno de erro, aria-invalid, descrição acessível e foco no primeiro erro. Campos opcionais continuam opcionais. Erros de registro geral (limite, conflito de edição) permanecem junto da ação.
