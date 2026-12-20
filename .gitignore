@@ -1,0 +1,6 @@
+bora-corpitcho-backup-*.json
+*.log
+.DS_Store
+.env
+.env.*
+*.zip
