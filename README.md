@@ -3,6 +3,13 @@
 Diário pessoal de bem-estar com identidade visual de academia e cultura pop dos anos 80.
 Projeto concebido por Bi, com apoio de IA. Versão de implementação inicial; ainda não homologada.
 
+## Novidades v0.1.9
+
+- Evolução de água e alimentação nas últimas quatro semanas, usando médias dos dias com dados e um mínimo de quatro dias para mostrar uma barra.
+- Dias com refeições sem nenhuma estimativa não entram no denominador de calorias; itens desconhecidos são indicados. Dados aproximados são sinalizados, e a semana atual aparece como em andamento.
+- Marcação opcional de registro aproximado nos formulários, preservada ao editar, exportar e importar dados; registros antigos seguem sem marcação.
+- Teste visual e de atualização no celular ainda necessário. Não há sincronização automática ou backup na nuvem.
+
 ## Novidades v0.1.8
 
 - Som retrô ligado por padrão para novos perfis; a preferência existente continua preservada.

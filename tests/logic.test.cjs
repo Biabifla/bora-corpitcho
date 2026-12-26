@@ -372,4 +372,34 @@ ctx.history.back();assert.equal(run("page"),'meals');
 run("go('more');go('reference');goBack()");assert.equal(run("page"),'more');
 run("page='reference';routeStack=[];historyReplace(page);goBack()");assert.equal(run("page"),'today');
 
+// Evolução: dados ausentes não viram zero, 4 dias válidos e médias independentes.
+run(`globalThis.savedRecords=state.records; globalThis.weekStart=addDays(historyBounds('week',dateKey()).start,-7);
+state.records=[];
+for(let i=0;i<4;i++)state.records.push({id:'water-'+i,type:'water',date:addDays(weekStart,i),time:'10:00',amount:1000,approximate:i===0});
+for(let i=0;i<4;i++)state.records.push({id:'meal-'+i,type:'meals',date:addDays(weekStart,i),time:'12:00',name:'Teste',kcal:100});
+state.records.push({id:'unknown',type:'meals',date:addDays(weekStart,4),name:'Sem estimativa',kcal:null});`);
+assert.equal(run("evolutionWeeks('water')[2].days"),4);
+assert.equal(run("evolutionWeeks('water')[2].average"),1000);
+assert.equal(run("evolutionWeeks('water')[2].eligible"),true);
+assert.equal(run("evolutionWeeks('water')[2].estimated"),true);
+assert.equal(run("evolutionWeeks('water')[0].average"),null);
+assert.equal(run("evolutionWeeks('water')[0].eligible"),false);
+assert.equal(run("evolutionWeeks('meals')[2].days"),4);
+assert.equal(run("evolutionWeeks('meals')[2].recordedDays"),5);
+assert.equal(run("evolutionWeeks('meals')[2].average"),100);
+assert.equal(run("evolutionWeeks('meals')[2].missing"),1);
+run("evolutionType='meals';state.settings.energy=true");
+assert.match(run("renderEvolution()"),/Estimativa parcial/);
+assert.match(run("renderEvolution()"),/Dados insuficientes/);
+run("evolutionType='water'");assert.match(run("renderEvolution()"),/Inclui registro aproximado/);
+run("state.records=savedRecords");
+// Registro aproximado fica salvo, aparece na lista e pode ser removido ao editar.
+target=form('water',{date:day,time:'10:00',amount:'100',recordId:'',approximate:'on'});nodes['#record-form']=target;emitSubmit(target);
+assert.equal(run("records('water').find(r=>r.time==='10:00').approximate"),true);
+assert.match(run("entries(records('water'))"),/Registro aproximado/);
+const approxId=run("records('water').find(r=>r.time==='10:00').id");
+target=form('water',{date:day,time:'10:00',amount:'100',recordId:approxId});nodes['#record-form']=target;emitSubmit(target);
+assert.equal(run("records('water').find(r=>r.id==="+JSON.stringify(approxId)+").approximate"),false);
+assert.equal(run("validState(JSON.parse(JSON.stringify(state)))"),true);
+
 console.log('PASS: validação inline, destaque ARIA, foco no primeiro erro, busca direta e personalizada; confirmação verde, lista recolhida/expandida, abertura do próximo item e foco, edição, restauração, limite;  inicialização, clique de hidratação, busca, refeição com múltiplos alimentos, medidas multiplicáveis, cálculo, edição/remoção/desfazer de item, migração de registro antigo, submit dos quatro registros, edição sem duplicidade, feedback, persistência, sono, IMC, histórico e desfazer; seis ícones diferentes, resumo 6/10, limite, backup legado, navegação de ida e volta.');
