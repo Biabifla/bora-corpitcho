@@ -403,3 +403,96 @@ assert.equal(run("records('water').find(r=>r.id==="+JSON.stringify(approxId)+").
 assert.equal(run("validState(JSON.parse(JSON.stringify(state)))"),true);
 
 console.log('PASS: validação inline, destaque ARIA, foco no primeiro erro, busca direta e personalizada; confirmação verde, lista recolhida/expandida, abertura do próximo item e foco, edição, restauração, limite;  inicialização, clique de hidratação, busca, refeição com múltiplos alimentos, medidas multiplicáveis, cálculo, edição/remoção/desfazer de item, migração de registro antigo, submit dos quatro registros, edição sem duplicidade, feedback, persistência, sono, IMC, histórico e desfazer; seis ícones diferentes, resumo 6/10, limite, backup legado, navegação de ida e volta.');
+
+
+ // v0.1.10 catalog: new entries appended, estimates editable, no record on suggestion.
+ assert.equal(run("foods[0][0]"),'Banana-prata crua');
+ assert.equal(run("foods[6][0]"),'Arroz branco cozido');
+ assert.match(run("referenceRows('extrato de soja')"),/430/);
+ assert.match(run("referenceRows('extrato de soja')"),/Rótulo de referência/);
+ assert.match(run("referenceRows('farinha lactea')"),/Receita calculada/);
+ assert.ok(run("ideaList.filter(x=>x.grams).every(x=>x.foods.every(n=>foods.some(f=>f[0]===n)))"));
+ const mixIdea=run("ideaList.findIndex(x=>x.name==='Mingau Corpitcho')");
+ assert.equal(run("ideaItems(ideaList["+mixIdea+"])[0].kcal"),208);
+ assert.equal(run("ideaItems(ideaList["+mixIdea+"])[0].protein"),13.7);
+ assert.match(run("ideas()"),/Mingau Corpitcho/);
+ assert.match(run("workouts()"),/Inspirações de treino/);
+ assert.equal(run("workoutIdeas.length"),6);
+ assert.equal(run("metRefs.Caminhada.met"),3.8);
+ const countBeforeIdeas=run("state.records.length");
+ target=makeMeal();nodes['#record-form']=target;
+ run("useIdea("+mixIdea+")");
+ assert.equal(run("mealDraft[0].qty"),50);
+ assert.equal(run("mealDraft[0].unit"),'g');
+ assert.equal(run("mealDraft[1].qty"),70);
+ assert.equal(run("state.records.length"),countBeforeIdeas);
+ target=form('workouts',{date:day,time:'18:00',mode:'Musculação',minutes:'',rhythm:'Clássico',note:'',energyMethod:'none',recordId:''});nodes['#record-form']=target;
+ run("useWorkoutIdea(0)");
+ assert.equal(target.controls.mode.value,'Caminhada');
+ assert.equal(target.controls.minutes.value,'15');
+ assert.equal(run("state.records.length"),countBeforeIdeas);
+ console.log('PASS: catálogo v0.1.10, porções, origem e treinos sem registro automático.');
+
+ // Expanded catalog: rows are appended, no prior indices disturbed. All recipe references resolve.
+ assert.equal(run("foods.length"),174);
+ assert.equal(run("ideaList.length"),33);
+ assert.ok(run("ideaList.every(x=>x.foods.length<=10&&x.foods.every(n=>foods.some(f=>f[0]===n)))"));
+ assert.match(run("referenceRows('pullman')"),/antes de torrar/);
+ assert.match(run("referenceRows('parafuso')"),/Macarrão/);
+ assert.match(run("referenceRows('bacon')"),/690/);
+ assert.match(run("referenceRows('chia')"),/486/);
+ assert.match(run("ideas()"),/Filtrar por refeição/);
+ run("ideaMeal='Jantar'");
+ assert.match(run("ideas()"),/Sopa de legumes com frango/);
+ assert.doesNotMatch(run("ideas()"),/Omelete de tomate com pão integral/);
+ run("ideaMeal='Todas'");
+ assert.match(run("ideaNutrition(ideaList.find(x=>x.name==='Crepioca de frango'))"),/parcial/);
+ assert.equal(run("activityGroups.flatMap(x=>x[1]).length"),51);
+ assert.match(run("modeOptions('Pular corda')"),/Pular corda/);
+ assert.equal(run("workoutKcal('Caminhada lenta',60,20)"),59);
+ assert.equal(run("workoutKcal('Pular corda',60,20)"),231);
+ assert.equal(run("workoutKcal('Pular corda',-60,20)"),null);
+ assert.equal(run("workoutKcal('Pular corda',60,0)"),null);
+ assert.equal(run("workoutKcal('Outro',60,20)"),null);
+ assert.equal(run("workoutKcal('Musculação',65,20)"),80);
+ console.log('PASS: 52 alimentos, 27 novas ideias, categorias, 51 modalidades e cálculo MET.');
+
+// Meal period follows the record's clock until the person chooses a category.
+for(const [time,expected] of [['00:00','Ceia'],['04:59','Ceia'],['05:00','Café da manhã'],['09:59','Café da manhã'],['10:00','Lanche'],['11:30','Almoço'],['14:30','Lanche'],['18:00','Jantar'],['20:11','Jantar'],['22:00','Ceia'],['23:59','Ceia'],['25:00',null],['',null]]) {
+ assert.equal(run('mealMomentFromTime('+JSON.stringify(time)+')'),expected);
+}
+target=makeMeal();nodes['#record-form']=target;
+run("openRecord('meals')");
+assert.equal(mock('#meal-add').hidden,false);
+assert.equal(mock('#meal-save').className,'secondary wide');
+target.controls.time.value='20:11';
+input('time','20:11');
+assert.equal(target.controls.category.value,'Jantar');
+assert.match(mock('#meal-suggestions').innerHTML,/Macarrão/);
+assert.match(mock('#meal-suggestions').innerHTML,/Frango/);
+target.controls.category.value='Lanche';
+target.controls.category.closest=()=>target;
+docEvents.change({target:target.controls.category});
+input('time','12:30');
+assert.equal(target.controls.category.value,'Lanche');
+assert.match(mock('#meal-suggestions').innerHTML,/Iogurte/);
+const countBeforeUX=run('state.records.length');
+click({food:'0'});
+assert.equal(mock('#meal-suggestions').hidden,true);
+click({action:'meal-add'});
+assert.equal(mock('#meal-add').hidden,true);
+assert.equal(mock('#meal-save').className,'primary wide');
+assert.equal(run('state.records.length'),countBeforeUX);
+click({action:'meal-next'});
+assert.equal(mock('#meal-save').className,'secondary wide');
+assert.equal(mock('#meal-add').hidden,false);
+assert.equal(run('state.records.length'),countBeforeUX);
+assert.equal(run("Object.values(mealFoodIdeas).flat().every(x=>foods.some(f=>f[0]===x[1]))"),true);
+// Previously saved category stays untouched even if the old hour is unusual.
+target=makeMeal('old-id');nodes['#record-form']=target;
+target.controls.category.value='Café da manhã';target.controls.time.value='20:11';
+run("openRecord('meals',{id:'old-id',type:'meals',date:day,time:'20:11',category:'Café da manhã',name:'Pão',qty:1,unit:'unidade(s)',kcal:100})");
+input('time','21:00');
+assert.equal(target.controls.category.value,'Café da manhã');
+assert.equal(run("mealMomentManual"),true);
+console.log('PASS: horários, sugestão editável de momento, alimentos contextuais, ações do rodapé e preservação da categoria anterior.');

@@ -1,7 +1,15 @@
-# Bora, Corpitcho! ✦ v0.1.7
+# Bora, Corpitcho! ✦ v0.1.10
 
 Diário pessoal de bem-estar com identidade visual de academia e cultura pop dos anos 80.
 Projeto concebido por Bi, com apoio de IA. Versão de implementação inicial; ainda não homologada.
+
+## Novidades v0.1.10
+
+- 52 alimentos adicionados ao fim da base, preservando índices dos registros, incluindo mix caseiro, pães, sucos e polpas, massas, vegetais, proteínas e laticínios.
+- 27 novas ideias com preparo simples, porções de exemplo editáveis e kcal/proteína estimadas. O botão de sugestão apenas prepara o formulário, não salva automaticamente.
+- 6 ideias de movimento de 10–20 minutos e 51 modalidades específicas organizadas por categoria. Cálculo MET por peso e minutos inclui prévia no formulário; seleção requer atividade correspondente. Não é uma prescrição nem comparação de mérito por calorias.
+- Fontes: [TACO](https://nepa.unicamp.br/wp-content/uploads/sites/27/2023/10/taco_4_edicao_ampliada_e_revisada.pdf), [rótulo de aveia](https://www.estacaodosgraos.com.br/graos/integrais-e-naturais/farinha-de-aveia-aveia-farinha.html), [rótulo de soja](https://www.estacaodosgraos.com.br/graos/integrais-e-naturais/extrato-de-soja-leite.html), [rótulo de amendoim](https://www.estacaodosgraos.com.br/graos/integrais-e-naturais/amendoim-s-pele-s-sal.html), [Compendium caminhada](https://pacompendium.com/walking/) e [condicionamento](https://pacompendium.com/conditioning-exercise/), [corrida](https://pacompendium.com/running/), [esportes](https://pacompendium.com/sports/), [água](https://pacompendium.com/water-activities/), [bicicleta](https://pacompendium.com/bicycling/), [inverno](https://pacompendium.com/winter-activities/) e [dança](https://pacompendium.com/dancing/). Chia: USDA SR28, item 12006. Outros valores: TBCA conforme códigos registrados na base. Rótulos divergentes entram como estimativa genérica ou valor opcional. Linhaça integral moída: aproximação TACO da semente inteira, pois o anúncio do produto tem porção incoerente. Mix seco calculado por peso dos componentes (40/40/10/10); valores aproximados, ajustar pelos rótulos recebidos.
+- Chave do armazenamento e formato de backup inalterados; cache PWA atualizado. Testes de lógica existentes e novos passaram; revisão no celular físico ainda necessária.
 
 ## Novidades v0.1.9
 
@@ -141,3 +149,10 @@ Verificados também: sintaxe JavaScript, estrutura do manifesto e presença de r
 5. Em Mais, trocar avatar, ouvir sons, ativar redução de movimento, exportar/importar backup.
 6. Em uma versão hospedada, validar instalação, abertura offline e lembretes no desktop e no celular.
 7. Só depois de aprovar, criar repositório e publicar. Não incluir arquivos de backup pessoais.
+
+### Registro de refeição — ajuste de UX v0.1.10
+
+- O horário registrado sugere automaticamente Café da manhã (05:00–09:59), Lanche (10:00–11:29 / 14:30–17:59), Almoço (11:30–14:29), Jantar (18:00–21:59) ou Ceia (22:00–04:59); são faixas de conveniência, não regras de alimentação. A seleção manual, a categoria de uma receita inserida e a categoria dos registros em edição prevalecem.
+- Até três sugestões opcionais de alimentos do catálogo acompanham o momento. A busca completa permanece disponível, sem restrições por horário. Nenhuma sugestão é adicionada nem registrada automaticamente.
+- No rodapé fixo, "Adicionar alimento" é a ação mais destacada enquanto o editor está aberto; "Salvar refeição" assume o destaque após confirmar os alimentos. Ações auxiliares e controles de quantidade são visualmente discretos. A ação de salvar ainda permite registrar diretamente um único alimento preenchido.
+- Testes de lógica incluem faixas de horário, seleção manual preservada, sugestões do catálogo e mudança da ação principal. O Chromium local não está funcional; homologação do layout real em smartphone permanece pendente.

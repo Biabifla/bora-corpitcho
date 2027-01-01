@@ -194,3 +194,19 @@ input.field-invalid,select.field-invalid,textarea.field-invalid,[aria-invalid=tr
 .reminder-interval{border:0;padding:10px 0;margin:0;min-width:0}.reminder-interval legend{font-size:14px;font-weight:800;padding:0}.reminder-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}.reminder-options label{position:relative;cursor:pointer}.reminder-options input{position:absolute;opacity:0;width:1px;min-height:1px}.reminder-options span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 3px;background:var(--cream);border:2px solid var(--ink);border-radius:12px;font-weight:800;font-size:13px;text-align:center}.reminder-options input:checked+span{background:var(--yellow);box-shadow:2px 2px var(--ink)}.reminder-options input:focus-visible+span{outline:3px solid #6633d0;outline-offset:3px}.history-bar .chart-date{font-size:9px;letter-spacing:-.02em;overflow-wrap:normal;white-space:normal}
 
 .evo-open{margin-bottom:15px}.evo-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}.evo-tabs button[aria-pressed=true]{background:var(--yellow);box-shadow:2px 2px var(--ink)}.evo-chart{display:grid;grid-template-columns:repeat(4,minmax(100px,1fr));gap:8px;overflow-x:auto;align-items:stretch;margin:12px 0 14px;padding:3px 2px 10px}.evo-column{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 6px;background:#f5eaff;border:1px solid #c1acd4;border-radius:12px;text-align:center;font-size:12px;min-width:0}.evo-column b,.evo-column small{overflow-wrap:anywhere}.evo-value{min-height:34px;display:flex;align-items:end;justify-content:center;font-size:13px}.evo-track{height:120px;width:44px;display:flex;align-items:end;justify-content:center;border-radius:7px;background:#1814370d}.evo-fill{display:block;width:100%;border:2px solid var(--ink);border-radius:7px 7px 0 0}.evo-water{background:#4edbd5}.evo-food{background:#ff91c5}.evo-empty{align-self:center;font-size:22px}.evolution-panel>.secondary{margin-top:16px}.approx-badge{color:#48235d;font-weight:800}.approximate-check{background:#effcf6;border:1px solid #94bdb3;border-radius:12px;padding:10px}.approximate-check input{margin:2px 0 0}
+
+
+/* v0.1.10: hierarchy of meal actions and optional contextual suggestions */
+.meal-moment-hint{font-weight:400;margin-top:0}
+.meal-suggestions{margin-top:-2px;display:grid;gap:5px}
+.meal-suggestions[hidden]{display:none}
+.meal-suggestion-chips{display:flex;gap:6px;flex-wrap:wrap}
+.meal-suggestion-chips button{min-height:44px;padding:5px 12px;background:#fffdf6;border:1.5px solid var(--ink);font-size:13px;box-shadow:none}
+.meal-footer-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch}
+.meal-footer-actions button{width:100%;min-height:50px;padding:8px 10px;line-height:1.15;letter-spacing:0;font-size:13px;text-transform:none;overflow-wrap:normal}
+.meal-footer-actions #meal-save.secondary{background:#fffdf6;box-shadow:none;border-radius:999px}
+.meal-footer-actions #meal-add[hidden]{display:none}
+.meal-footer-actions #meal-add[hidden]+#meal-save{grid-column:1/-1;font-size:15px;text-transform:uppercase}
+.meal-editor .qty-stepper button{background:#fffdf6}
+.meal-next{background:#fff3b4;box-shadow:none}
+@media(max-width:360px){.meal-footer-actions{gap:6px}.meal-footer-actions button{font-size:12px;padding:8px 6px}}
